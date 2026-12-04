@@ -1,0 +1,37 @@
+# Релиз из файлов dist/: при пуше нового dist/saldo.apk создаётся релиз
+# v<dist/VERSION> с описанием из dist/RELEASE_NOTES.md. Приложение берёт
+# обновления из последнего релиза этого репозитория.
+name: Publish APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['dist/saldo.apk']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версия
+        id: version
+        run: |
+          VERSION=$(tr -d ' \r\n' < dist/VERSION)
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+          cp dist/saldo.apk "saldo-$VERSION.apk"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          name: Сальдо ${{ steps.version.outputs.name }}
+          body_path: dist/RELEASE_NOTES.md
+          files: |
+            saldo-${{ steps.version.outputs.name }}.apk
+            dist/saldo.apk
+          make_latest: true
