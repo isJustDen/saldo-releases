@@ -1,2 +1,7 @@
-# saldo-releases
-APK releases of the Saldo finance app
+# Сальдо - релизы
+
+Готовые APK приложения «Сальдо» (личные финансы). Исходный код - в отдельном закрытом репозитории.
+
+Последняя версия: [saldo.apk](https://github.com/isJustDen/saldo-releases/releases/latest/download/saldo.apk)
+
+Приложение само проверяет новые версии здесь раз в сутки и предлагает установить.
